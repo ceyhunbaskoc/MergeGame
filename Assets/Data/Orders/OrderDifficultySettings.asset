@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c336f8b4ba89e0849865ea5f37ca6222, type: 3}
+  m_Name: OrderDifficultySettings
+  m_EditorClassIdentifier: 
+  _baseWaveBudget: 20
+  _waveBudgetPerPlayerLevel: 10
+  _maxSingleItemBudgetShare: 0.3
+  _levelOffsetWeights:
+  - Offset: -4
+    Weight: 8
+  - Offset: -3
+    Weight: 16
+  - Offset: -2
+    Weight: 30
+  - Offset: -1
+    Weight: 28
+  - Offset: 0
+    Weight: 12
+  - Offset: 1
+    Weight: 6
+  _maxChallengeItemsPerWave: 1
+  _minItemsPerOrder: 1
+  _maxItemsPerOrder: 3
+  _maxSameItemPerOrder: 2
+  _guaranteeEasyOrder: 1

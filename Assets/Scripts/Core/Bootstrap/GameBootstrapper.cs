@@ -40,6 +40,7 @@ using Data.Economy.Shop;
 using Data.EventChannels;
 using Data.Level;
 using Data.Login;
+using Data.Orders;
 using Data.Milestones;
 using Data.Quests;
 using Data.Reward;
@@ -100,7 +101,8 @@ namespace Core.Bootstrap
         [SerializeField] private AdShopPackagesDatabaseSO _adShopPackagesDatabase;
         [SerializeField] private TutorialHelperTextsSO _tutorialHelperTexts;
         [SerializeField] private SfxDatabaseSO _sfxDatabase;
-        
+        [SerializeField] private OrderDifficultySettingsSO _orderDifficultySettings;
+
         [Header("Event Channels")]
         [SerializeField] private ItemDetailEventChannelSO _itemDetailEventChannel;
         [SerializeField] private ItemDetailEventChannelSO _spawnerDetailEventChannel;
@@ -416,6 +418,10 @@ namespace Core.Bootstrap
             _gridModel.OnCellCleared += (pos) => AutoSave();
             _gridModel.OnCellsUnlocked += (cells) => AutoSave();
             _economyModel.OnEnergyChanged += (newEnergy) => AutoSave();
+            _economyModel.OnGoldChanged += (newGold) => AutoSave();
+            _economyModel.OnGemChanged += (newGem) => AutoSave();
+            _orderDataModel.OnOrderCreated += (order) => AutoSave();
+            _orderDataModel.OnOrderCompleted += (order) => AutoSave();
 
             _hudManager.Initialize(_economyModel);
             
@@ -436,17 +442,25 @@ namespace Core.Bootstrap
             
             _orderUIManager.Initialize(_orderDataModel, fulfillmentService, _objectPoolManager, _itemDatabase, _currencyFlightService, characterSelector, _itemDetailEventChannel);
 
-            ScarcityWeightedSelectionStrategy scarcityWeightedSelectionStrategy =
-                new ScarcityWeightedSelectionStrategy();
+            if (_orderDifficultySettings == null)
+            {
+                Debug.LogWarning("[Bootstrapper] OrderDifficultySettings is not assigned, using default values.");
+                _orderDifficultySettings = ScriptableObject.CreateInstance<OrderDifficultySettingsSO>();
+            }
+
+            BudgetedOrderSelectionStrategy orderSelectionStrategy =
+                new BudgetedOrderSelectionStrategy(_orderDifficultySettings);
 
             DampedExponentialPricingStrategy orderPricingStrategy = new DampedExponentialPricingStrategy();
             _orderGenerator = new OrderGenerationService(
                 _itemDiscoveryModel,
-                _itemDatabase, 
+                _itemDatabase,
                 _orderDataModel,
                 _inventoryTracker,
-                scarcityWeightedSelectionStrategy,
-                orderPricingStrategy
+                orderSelectionStrategy,
+                orderPricingStrategy,
+                _levelService,
+                _orderDifficultySettings
             );
             
             _pendingRewardModel = new PendingRewardModel();

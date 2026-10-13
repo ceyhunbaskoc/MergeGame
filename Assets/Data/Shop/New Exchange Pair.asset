@@ -15,6 +15,6 @@ MonoBehaviour:
   CurrencyA: 3
   CurrencyB: 1
   ForwardCostAmount: 5
-  ForwardRewardAmount: 25
-  ReverseCostAmount: 25
+  ForwardRewardAmount: 20
+  ReverseCostAmount: 20
   ReverseRewardAmount: 5

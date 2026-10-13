@@ -68,12 +68,8 @@ namespace Order
             int currentMaxOrders = Mathf.Min(calculatedMax, _absoluteMaxOrdersLimit);
             
             int targetOrderCount = UnityEngine.Random.Range(_minOrdersPerWave, currentMaxOrders + 1);
-            
-            for (int i = 0; i < targetOrderCount; i++)
-            {
-                int randomItemVariety = UnityEngine.Random.Range(1, 4);
-                _orderGenerator.TryGenerateOrderData(randomItemVariety);
-            }
+
+            _orderGenerator.GenerateWave(targetOrderCount);
 
             _currentWaveCount++;
         }
